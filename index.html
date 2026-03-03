@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Professional Slider</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background:#e6e6e6;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:1100px;
+  height:550px;
+  background:#fff;
+  padding:60px;
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+}
+
+/* LEFT SIDE */
+.gallery{
+  width:65%;
+  display:flex;
+  align-items:flex-end;
+  gap:20px;
+}
+
+.item{
+  width:120px;
+  height:120px;
+  overflow:hidden;
+  cursor:pointer;
+  transition: all 0.6s ease;
+  position:relative;
+}
+
+.item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Expanded */
+.item.active{
+  height:420px;
+}
+
+/* RIGHT SIDE */
+.text{
+  width:30%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.text h4{
+  margin-bottom:15px;
+}
+
+.text p{
+  color:#555;
+  line-height:1.6;
+}
+
+/* BUTTON */
+.next{
+  position:absolute;
+  right:60px;
+  bottom:60px;
+  width:35px;
+  height:35px;
+  background:#f2c94c;
+  border:none;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="gallery" id="gallery">
+    <div class="item active"><img src="https://randomuser.me/api/portraits/men/11.jpg"></div>
+    <div class="item"><img src="https://randomuser.me/api/portraits/women/12.jpg"></div>
+    <div class="item"><img src="https://randomuser.me/api/portraits/men/13.jpg"></div>
+    <div class="item"><img src="https://randomuser.me/api/portraits/women/14.jpg"></div>
+  </div>
+
+  <div class="text">
+    <h4 id="name">Person 1</h4>
+    <p id="desc">Description for image 1</p>
+  </div>
+
+  <button class="next" onclick="nextSlide()">›</button>
+
+</div>
+
+<script>
+
+const gallery = document.getElementById("gallery");
+const items = document.querySelectorAll(".item");
+const nameEl = document.getElementById("name");
+const descEl = document.getElementById("desc");
+
+const data = [
+  { name:"Person 1", text:"Description for image 1" },
+  { name:"Person 2", text:"Description for image 2" },
+  { name:"Person 3", text:"Description for image 3" },
+  { name:"Person 4", text:"Description for image 4" }
+];
+
+let currentIndex = 0;
+
+function activate(index){
+
+  if(index === currentIndex) return;
+
+  const currentItem = document.querySelector(".item.active");
+  const selectedItem = items[index];
+
+  // Remove active
+  currentItem.classList.remove("active");
+
+  // Slide animation (visible movement)
+  selectedItem.style.transform = "translateX(200px)";
+
+  setTimeout(()=>{
+
+      gallery.appendChild(selectedItem);
+      selectedItem.style.transform = "translateX(0)";
+
+      setTimeout(()=>{
+        selectedItem.classList.add("active");
+        nameEl.textContent = data[index].name;
+        descEl.textContent = data[index].text;
+        currentIndex = index;
+      },400);
+
+  },400);
+}
+
+/* Hover */
+items.forEach((item,index)=>{
+  item.addEventListener("mouseenter",()=>{
+    activate(index);
+  });
+});
+
+/* Button */
+function nextSlide(){
+  let next = (currentIndex + 1) % items.length;
+  activate(next);
+}
+
+</script>
+
+</body>
+</html>
